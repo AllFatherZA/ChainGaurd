@@ -1,0 +1,16 @@
+# Dependencies and build output
+**/node_modules/
+**/dist/
+**/out/
+**/.vite/
+
+# Local configuration and credentials
+**/.env
+**/.env.*
+!**/.env.example
+**/secrets.yaml
+
+# Logs and local tooling
+*.log
+.DS_Store
+.vscode/

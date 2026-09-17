@@ -1,0 +1,16 @@
+{
+  "name": "chainguard-cre-workflow-chatgpt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@chainlink/cre-sdk": "^1.6.0",
+    "viem": "2.34.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
