@@ -123,6 +123,6 @@ See [cre-workflow/README.md](cre-workflow/README.md).
 
 - Do not commit `.env` files, private keys, MongoDB credentials, or API keys.
 - Use `frontend/.env` only for public browser configuration such as contract and API URLs.
-- Store `OPENAI_API_KEY` in CRE secrets, not in workflow source or JSON config.
+- Store `GEMINI_API_KEY` in CRE secrets, not in workflow source or JSON config.
 - Use a public API URL when running CRE outside the local machine.
 - Treat the deployed contract address and chain selector as environment-specific values.
