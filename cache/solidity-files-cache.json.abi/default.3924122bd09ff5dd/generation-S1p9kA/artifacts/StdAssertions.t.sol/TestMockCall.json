@@ -1,0 +1,1 @@
+{"abi":[{"type":"constructor","inputs":[{"name":"returnData_","type":"bytes","internalType":"bytes"},{"name":"shouldRevert_","type":"bool","internalType":"bool"}],"stateMutability":"nonpayable"},{"type":"fallback","stateMutability":"payable"}],"id":34}

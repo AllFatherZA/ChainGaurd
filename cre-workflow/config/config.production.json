@@ -1,6 +1,6 @@
 {
   "chainSelector": "ethereum-mainnet",
-  "contractAddress": "0x0000000000000000000000000000000000000000",
+  "contractAddress": "0xd77371d4825e834d7006290fab43ad9c0fab9f35",
   "apiUrl": "https://your-chainguard-api.example.com",
   "openaiModel": "gpt-4o-mini",
   "openaiApiUrl": "https://api.openai.com/v1/chat/completions"

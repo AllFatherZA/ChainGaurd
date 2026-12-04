@@ -2,6 +2,8 @@
 pragma solidity ^0.8.24;
 
 import {ChainGaurdReports} from "../src/ChainGaurdReports.sol";
+import {IChainGaurdReports} from
+    "../src/interfaces/IChainGaurdReports.sol";
 import {Test} from "forge-std/Test.sol";
 
 contract ChainGaurdReportsTest is Test {
@@ -28,7 +30,7 @@ contract ChainGaurdReportsTest is Test {
         assertEq(report.reporter, reporter);
         assertEq(report.reason, "Phishing campaign");
         assertEq(report.evidence, "https://example.com/tx");
-        assertEq(uint256(report.status), uint256(ChainGaurdReports.Status.Pending));
+        assertEq(uint256(report.status),uint256(IChainGaurdReports.Status.Pending));
         assertEq(report.createdAt, block.timestamp);
         assertEq(reportIds.length, 1);
         assertEq(reportIds[0], reportId);
@@ -83,11 +85,14 @@ contract ChainGaurdReportsTest is Test {
         reports.submitReport(wallet, "Scam", "");
 
         vm.expectEmit(true, false, false, true);
-        emit ChainGaurdReports.ReportStatusUpdated(1, ChainGaurdReports.Status.Reviewed);
-        reports.updateStatus(1, ChainGaurdReports.Status.Reviewed);
+        emit ChainGaurdReports.ReportStatusUpdated(
+    1,
+    IChainGaurdReports.Status.Reviewed
+);
+        reports.updateStatus(1, IChainGaurdReports.Status.Reviewed);
 
         ChainGaurdReports.Report memory report = reports.getReport(1);
-        assertEq(uint256(report.status), uint256(ChainGaurdReports.Status.Reviewed));
+        assertEq(uint256(report.status), uint256(IChainGaurdReports.Status.Reviewed));
     }
 
     function testNonOwnerCannotReviewReport() public {
@@ -96,18 +101,18 @@ contract ChainGaurdReportsTest is Test {
 
         vm.prank(otherUser);
         vm.expectRevert(ChainGaurdReports.Unauthorized.selector);
-        reports.updateStatus(1, ChainGaurdReports.Status.Rejected);
+        reports.updateStatus(1, IChainGaurdReports.Status.Rejected);
     }
 
     function testCannotSetPendingOrReviewMissingReport() public {
         vm.expectRevert(ChainGaurdReports.ReportNotFound.selector);
-        reports.updateStatus(1, ChainGaurdReports.Status.Reviewed);
+        reports.updateStatus(1, IChainGaurdReports.Status.Reviewed);
 
         vm.prank(reporter);
         reports.submitReport(wallet, "Scam", "");
 
         vm.expectRevert(ChainGaurdReports.InvalidStatus.selector);
-        reports.updateStatus(1, ChainGaurdReports.Status.Pending);
+        reports.updateStatus(1, IChainGaurdReports.Status.Pending);
     }
 
     function testOwnerCanTransferOwnership() public {

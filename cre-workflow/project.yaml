@@ -1,0 +1,16 @@
+
+# Chainlink CRE project configuration
+# File: project.yaml
+# Keep this file in the ChainGaurd repository root.
+
+staging-settings:
+  rpcs:
+    - chain-name: ethereum-testnet-sepolia
+      url: https://ethereum-sepolia-rpc.publicnode.com
+
+# Temporary safe default: use Sepolia for testing.
+# Change this to your intended production chain before production use.
+production-settings:
+  rpcs:
+    - chain-name: ethereum-testnet-sepolia
+      url: https://ethereum-sepolia-rpc.publicnode.com

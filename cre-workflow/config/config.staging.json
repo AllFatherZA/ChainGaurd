@@ -1,7 +1,6 @@
 {
   "chainSelector": "ethereum-testnet-sepolia",
-  "contractAddress": "0x0000000000000000000000000000000000000000",
-  "apiUrl": "https://your-chainguard-api.example.com",
-  "openaiModel": "gpt-4o-mini",
-  "openaiApiUrl": "https://api.openai.com/v1/chat/completions"
+  "reportsContractAddress": "0x58cC96B11d8f391cc18aE07333B1f1BCcdB94630",
+  "receiverAddress": "0xEAa5850387E7E1A8D9adA97a225dC4a818c91519",
+  "geminiModel": "gemini-3.5-flash"
 }
