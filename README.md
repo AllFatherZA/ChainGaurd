@@ -25,6 +25,12 @@ ChainGaurd/
 │   └── README.md            Frontend setup and commands
 └── README.md                Project overview and local development
 ```
+## System Architecture
+
+The following diagram illustrates the ChainGaurd architecture,
+including the smart contracts, Chainlink CRE workflow, and Gemini AI integration.
+
+![ChainGaurd System Architecture](docs/mermaid-diagram.png)
 
 ## System flow
 
